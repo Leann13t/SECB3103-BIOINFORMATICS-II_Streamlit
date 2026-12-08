@@ -1,0 +1,7 @@
+streamlit>=1.50
+networkx
+pandas
+numpy
+scipy
+matplotlib
+requests
