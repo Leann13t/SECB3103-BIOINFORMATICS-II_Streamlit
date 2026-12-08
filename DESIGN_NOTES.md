@@ -4,15 +4,45 @@ Research question: Are well-connected proteins well conserved?
 
 1. Pipeline Design
 
-flowchart TD
-    S(["Seed protein: RAD51"]) --> A["1. STRING partners<br/>In: RAD51<br/>Out: ranked human partners, score ≥ 0.7"]
-    A --> B["2. UniProt filtering<br/>In: ranked partners<br/>Out: 21 proteins with reviewed sequences"]
-    B --> C["3a. Centre-star MSA<br/>In: protein sequences<br/>Out: 21 alignments"]
-    B --> D["3b. STRING network<br/>In: 21 protein names<br/>Out: interaction edges"]
-    C --> E["4a. Entropy<br/>In: alignments<br/>Out: conservation scores"]
-    D --> F["4b. NetworkX<br/>In: interaction edges<br/>Out: five centrality measures"]
-    E --> G["5. Spearman correlation<br/>In: conservation scores and centralities<br/>Out: answer to the question"]
-    F --> G
+     Seed Protein: RAD51
+                         |
+                         v
+              1. STRING Interaction Partners
+              Input: RAD51
+              Output: Ranked human partners
+                      (combined score >= 0.7)
+                         |
+                         v
+                  2. UniProt Filtering
+              Input: Ranked interaction partners
+              Output: RAD51 + 20 selected proteins
+                      with reviewed sequences
+                         |
+                +--------+--------+
+                |                 |
+                v                 v
+       3a. Centre-Star MSA   3b. STRING Network
+       Input: Protein       Input: 21 protein names
+              sequences           |
+                |                 v
+                v          4b. NetworkX Analysis
+       4a. Entropy          Input: Interaction edges
+       Input: Alignments           |
+                |                 v
+                v          Five centrality measures
+       Conservation scores         |
+                |                 |
+                +--------+--------+
+                         |
+                         v
+                5. Spearman Correlation
+                Input: Conservation scores
+                       + centrality values
+                         |
+                         v
+                  Final Analysis
+       Relationship between connectivity
+             and protein conservation
 
 2. Methods and Design Decisions
 Step 1 – Interaction partners
