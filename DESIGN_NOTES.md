@@ -3,6 +3,7 @@ Task 4 – Pipeline Design Explanation
 Research question: Are well-connected proteins well conserved?
 
 1. Pipeline Design
+
 flowchart TD
     S(["Seed protein: RAD51"]) --> A["1. STRING partners<br/>In: RAD51<br/>Out: ranked human partners, score ≥ 0.7"]
     A --> B["2. UniProt filtering<br/>In: ranked partners<br/>Out: 21 proteins with reviewed sequences"]
