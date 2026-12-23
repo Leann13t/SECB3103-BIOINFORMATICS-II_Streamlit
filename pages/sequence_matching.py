@@ -236,9 +236,21 @@ def report_tab():
 
 
 # ---------------------------------------------------------------- page
-st.title("Sequence matching")
-st.caption("Retrieve a genome, match reads to it with the naive algorithm or Boyer–Moore "
-           "(bad character rule), and summarise the result.")
+HERO_CSS = """<style>
+.hero {background: linear-gradient(120deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
+       border-radius: 18px; padding: 26px 30px; color: #ffffff; margin-bottom: 1.2rem;
+       box-shadow: 0 10px 30px rgba(99, 102, 241, 0.25);}
+.hero h1 {color: #ffffff; font-size: 2.1rem; margin: 0; padding: 0;}
+.hero p {color: rgba(255,255,255,0.88); margin: 6px 0 0 0; font-size: 1rem;}
+.hero .badge {display: inline-block; background: rgba(255,255,255,0.18);
+              border: 1px solid rgba(255,255,255,0.35); border-radius: 999px;
+              padding: 2px 12px; font-size: 0.78rem; letter-spacing: 0.04em; margin-bottom: 10px;}
+</style>"""
+
+st.html(HERO_CSS + '<div class="hero"><span class="badge">LAB 3 · ELEANOR</span>'
+        "<h1>🧬 Sequence Matching</h1>"
+        "<p>Retrieve a genome, match reads to it with the naive algorithm or Boyer–Moore "
+        "(bad character rule), and summarise the result.</p></div>")
 
 tab1, tab2, tab3 = st.tabs(["Genome", "Matching", "Report"])
 with tab1:
