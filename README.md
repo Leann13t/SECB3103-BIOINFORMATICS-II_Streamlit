@@ -2,6 +2,7 @@
 
 - Lab 1: Protein Explorer
 - Lab 2: Sequence Alignment
+- Lab 3: Sequence Matching (naive and Boyer–Moore read matching)
 - Assignment 1: PPI and Conservation (seed protein: RAD51)
 
 ## Run
